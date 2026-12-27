@@ -3,6 +3,7 @@
 	import { Card } from 'flowbite-svelte';
 	import RepackDownloadButton from '$lib/components/RepackDownloadButton.svelte';
 	import mupen64 from '$lib/assets/mupen64.svg';
+	import mupen64Nightly from '$lib/assets/mupen64-nightly.svg';
 	import GithubLogo from '$lib/assets/GithubLogo.svelte';
 	import lua from '$lib/assets/lua.svg';
 	import demo from '$lib/assets/demo.webp';
@@ -26,6 +27,17 @@
 
 	const released_150 = true; //
 	let nightly_hovered = $state(false);
+	let nightly_hover_timeout: ReturnType<typeof setTimeout> | undefined;
+
+	function handleNightlyHover(hovered: boolean) {
+		clearTimeout(nightly_hover_timeout);
+
+		if (hovered) {
+			nightly_hovered = true;
+		} else {
+			nightly_hover_timeout = setTimeout(() => (nightly_hovered = false), 80);
+		}
+	}
 </script>
 
 <SocialMetadata
@@ -40,6 +52,7 @@
 		version_hovered={nightly_hovered}
 		description="Advanced N64 TASing emulator."
 		logo={mupen64}
+		nightly_logo={mupen64Nightly}
 		repository="https://github.com/mupen64/mupen64-rr-lua"
 		docs={resolve('/docs/[product]', { product: 'mupen64' })}
 		bg_color_from="#ff0000"
@@ -51,7 +64,7 @@
 				channels={['stable', 'nightly']}
 				variant="home"
 				released150={released_150}
-				onNightlyHover={(hovered) => (nightly_hovered = hovered)}
+				onNightlyHover={handleNightlyHover}
 			/>
 		{/snippet}
 	</Hero>

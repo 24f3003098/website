@@ -6,6 +6,7 @@
 		name,
 		description,
 		logo,
+		nightly_logo = undefined,
 		repository,
 		docs = undefined,
 		button = undefined,
@@ -31,7 +32,26 @@
 				? 'text-white'
 				: 'text-slate-950'}"
 		>
-			<img src={logo} alt="{name} Logo" fetchpriority="high" class="object-fit h-48 w-48" />
+			<div class="relative h-48 w-48 shrink-0">
+				<img
+					src={logo}
+					alt="{name} Logo"
+					fetchpriority="high"
+					class="object-fit absolute inset-0 h-full w-full transition-opacity duration-300 {nightly_logo && version_hovered
+						? 'opacity-0'
+						: 'opacity-100'}"
+				/>
+				{#if nightly_logo}
+					<img
+						src={nightly_logo}
+						alt=""
+						aria-hidden="true"
+						class="object-fit absolute inset-0 h-full w-full transition-opacity duration-300 {version_hovered
+							? 'opacity-100'
+							: 'opacity-0'}"
+					/>
+				{/if}
+			</div>
 			<div class="flex flex-col gap-4">
 				<div
 					class="flex flex-col items-center justify-center gap-2 text-center text-5xl leading-tight font-bold md:flex-row md:items-center md:justify-start md:text-left"
