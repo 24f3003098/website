@@ -229,8 +229,8 @@
 	@media (min-width: 80rem) {
 		footer {
 			background-color: light-dark(
-				color-mix(in srgb, var(--color-slate-100) 70%, var(--surface-100)),
-				color-mix(in srgb, var(--color-slate-900) 70%, var(--surface-100))
+				color-mix(in srgb, var(--color-slate-100) 70%, var(--color-surface-100)),
+				color-mix(in srgb, var(--color-slate-900) 70%, var(--color-surface-100))
 			);
 		}
 
@@ -239,9 +239,9 @@
 			--gutter-width: calc(var(--gutter-offset) / 2);
 			--page-inset: calc(var(--gutter-offset) + var(--gutter-width));
 			--grid-spacing: 1.5rem;
-			--gutter-grid: color-mix(in srgb, var(--surface-content) 10%, transparent);
-			--gutter-shadow: light-dark(rgb(2 6 23 / 16%), rgb(0 0 0 / 55%));
-			--outer-grid-line: color-mix(in srgb, var(--surface-content) 4%, transparent);
+			--gutter-grid: color-mix(in srgb, var(--color-surface-content) 10%, transparent);
+			--gutter-shadow: var(--color-gutter-shadow);
+			--outer-grid-line: color-mix(in srgb, var(--color-surface-content) 4%, transparent);
 			--outer-grid-columns: repeating-linear-gradient(
 				to right,
 				var(--outer-grid-line) 0 1px,
@@ -271,8 +271,8 @@
 			inline-size: var(--gutter-width);
 			pointer-events: none;
 			background-color: light-dark(
-				color-mix(in srgb, var(--surface-100) 94%, black),
-				color-mix(in srgb, var(--surface-100) 65%, black)
+				color-mix(in srgb, var(--color-surface-100) 94%, var(--color-black)),
+				color-mix(in srgb, var(--color-surface-100) 65%, var(--color-black))
 			);
 			background-image:
 				linear-gradient(to right, var(--gutter-grid) 1px, transparent 1px),

@@ -10,21 +10,16 @@
 		repository,
 		docs = undefined,
 		button = undefined,
-		bg_color_from,
-		bg_color_to,
+		palette,
 		dark,
 		version = undefined,
 		version_hovered = false
 	} = $props();
-
-	const bg_style = $derived(`
-	background: repeating-linear-gradient(45deg, ${bg_color_from} 0 1px, transparent 1px 10px), repeating-linear-gradient(-45deg, ${bg_color_from} 0 1px, transparent 1px 10px), radial-gradient(circle at center, ${bg_color_from}, ${bg_color_to});
-	`);
 </script>
 
 <section
 	class="full-bleed full-bleed-hero -mt-16 border-b border-slate-200 pt-32 pb-24 shadow-lg dark:border-slate-700"
-	style={bg_style}
+	data-palette={palette}
 >
 	<div class="mx-auto max-w-6xl">
 		<div
@@ -103,3 +98,27 @@
 		</div>
 	</div>
 </section>
+
+<style>
+	section {
+		background:
+			repeating-linear-gradient(45deg, var(--hero-start) 0 1px, transparent 1px 10px),
+			repeating-linear-gradient(-45deg, var(--hero-start) 0 1px, transparent 1px 10px),
+			radial-gradient(circle at center, var(--hero-start), var(--hero-end));
+	}
+
+	section[data-palette='mupen64'] {
+		--hero-start: var(--color-hero-mupen64-start);
+		--hero-end: var(--color-hero-mupen64-end);
+	}
+
+	section[data-palette='ugui'] {
+		--hero-start: var(--color-hero-ugui-start);
+		--hero-end: var(--color-hero-ugui-end);
+	}
+
+	section[data-palette='neutral'] {
+		--hero-start: var(--color-hero-neutral-start);
+		--hero-end: var(--color-hero-neutral-end);
+	}
+</style>

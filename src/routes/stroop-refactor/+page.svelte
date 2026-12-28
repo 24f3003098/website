@@ -18,8 +18,7 @@
 		description="Advanced diagnostic tool for Super Mario 64."
 		logo={stroop}
 		repository="https://github.com/FramePerfection/STROOP"
-		bg_color_from="#ffffff"
-		bg_color_to="#dddddd"
+		palette="neutral"
 		dark={false}
 	></Hero>
 

@@ -16,8 +16,7 @@
 		description="Flexible immediate-mode Lua GUI library."
 		logo={ugui}
 		repository="https://codeberg.org/mupen64/ugui"
-		bg_color_from="#0000ff"
-		bg_color_to="rgb(39, 17, 209)"
+		palette="ugui"
 		dark={true}
 	></Hero>
 

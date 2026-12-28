@@ -323,7 +323,7 @@
 	.release-content :global(h6) {
 		margin-block: 1.5rem 0.5rem;
 		font-weight: 700;
-		color: var(--surface-content);
+		color: var(--color-surface-content);
 	}
 	.release-content :global(h2),
 	.release-content :global(h3) {
@@ -347,14 +347,14 @@
 	}
 	.release-content :global(code) {
 		border-radius: 0.25rem;
-		background: var(--surface-200);
+		background: var(--color-surface-200);
 		padding: 0.15rem 0.3rem;
 		font-size: 0.85em;
 	}
 	.release-content :global(pre) {
 		overflow-x: auto;
 		border-radius: 0.75rem;
-		background: var(--surface-200);
+		background: var(--color-surface-200);
 		padding: 1rem;
 	}
 	.release-content :global(pre code) {
@@ -377,7 +377,7 @@
 	}
 	.release-content :global(th),
 	.release-content :global(td) {
-		border: 1px solid var(--surface-300);
+		border: 1px solid var(--color-surface-300);
 		padding: 0.5rem 0.75rem;
 	}
 </style>

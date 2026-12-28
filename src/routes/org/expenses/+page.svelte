@@ -180,8 +180,8 @@
 	@media (min-width: 80rem) {
 		.expenses-hero {
 			background-color: light-dark(
-				color-mix(in srgb, var(--color-slate-100) 50%, var(--surface-100)),
-				color-mix(in srgb, var(--color-slate-900) 30%, var(--surface-100))
+				color-mix(in srgb, var(--color-slate-100) 50%, var(--color-surface-100)),
+				color-mix(in srgb, var(--color-slate-900) 30%, var(--color-surface-100))
 			);
 		}
 	}

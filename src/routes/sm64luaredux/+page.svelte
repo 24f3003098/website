@@ -20,8 +20,7 @@
 		logo={sm64luaredux}
 		repository="https://codeberg.org/mupen64/SM64LuaRedux"
 		docs={resolve('/docs/[product]', { product: 'redux' })}
-		bg_color_from="#ffffff"
-		bg_color_to="#dddddd"
+		palette="neutral"
 		dark={false}
 	></Hero>
 

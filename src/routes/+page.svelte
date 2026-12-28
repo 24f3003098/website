@@ -55,8 +55,7 @@
 		nightly_logo={mupen64Nightly}
 		repository="https://github.com/mupen64/mupen64-rr-lua"
 		docs={resolve('/docs/[product]', { product: 'mupen64' })}
-		bg_color_from="#ff0000"
-		bg_color_to="#ee0000"
+		palette="mupen64"
 		dark={true}
 	>
 		{#snippet button(dark: boolean)}
