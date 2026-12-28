@@ -15,13 +15,38 @@
 		channels,
 		variant,
 		released150 = true,
+		primaryChannel: requestedPrimaryChannel = undefined,
 		onNightlyHover
 	}: {
 		channels: ('stable' | 'nightly')[];
 		variant: 'home' | 'release';
 		released150?: boolean;
+		primaryChannel?: 'stable' | 'nightly';
 		onNightlyHover?: (hovered: boolean) => void;
 	} = $props();
+
+	let primaryChannel = $derived(
+		requestedPrimaryChannel ?? (channels.includes('stable') ? 'stable' : 'nightly')
+	);
+	let primary = $derived(`${primaryChannel}-windows-${released150 ? 'x64' : 'x86'}` as Channel);
+	let homeOptions = $derived.by(() => {
+		const options: Channel[] = [];
+
+		if (primaryChannel === 'nightly' && channels.includes('nightly')) {
+			options.push('nightly-windows-x86');
+		}
+		if (channels.includes('stable')) {
+			if (primaryChannel === 'nightly' && released150) {
+				options.push('stable-windows-x64');
+			}
+			if (released150) options.push('stable-windows-x86');
+		}
+		if (primaryChannel === 'stable' && channels.includes('nightly')) {
+			options.push('nightly-windows-x64', 'nightly-windows-x86');
+		}
+
+		return options;
+	});
 
 	function handleDownload(event: MouseEvent, channel: Channel) {
 		event.preventDefault();
@@ -35,18 +60,18 @@
 
 {#if variant === 'home'}
 	<div class="flex w-full flex-nowrap items-stretch justify-center gap-2 md:w-auto">
-		{#if channels.includes('stable')}
-			{@const primary = released150 ? 'stable-windows-x64' : 'stable-windows-x86'}
-			<Button
-				href={downloadUrls[primary]}
-				color="blue"
-				class="inline-flex w-fit max-w-full items-center justify-start gap-2 border-b-4 border-b-blue-900 text-left active:mt-1 active:border-b-0"
-				onclick={(event: MouseEvent) => handleDownload(event, primary)}
+		<Button
+			href={downloadUrls[primary]}
+			color="blue"
+			class="inline-flex w-fit max-w-full items-center justify-start gap-2 border-b-4 border-b-blue-900 text-left active:mt-1 active:border-b-0"
+			onclick={(event: MouseEvent) => handleDownload(event, primary)}
+		>
+			<WindowsSolid class="h-5 w-5 shrink-0" />
+			<span
+				>Download {primaryChannel === 'nightly' ? 'Nightly · ' : ''}{released150 ? '64' : '32'}-bit
+				for Windows</span
 			>
-				<WindowsSolid class="h-5 w-5 shrink-0" />
-				<span>Download {released150 ? '64' : '32'}-bit for Windows</span>
-			</Button>
-		{/if}
+		</Button>
 		<Button
 			type="button"
 			aria-label="More download options"
@@ -57,61 +82,29 @@
 		</Button>
 
 		<Dropdown placement="bottom-end" class="list-none">
-			{#if released150 && channels.includes('stable')}
+			{#each homeOptions as option (option)}
+				{@const channel = option.startsWith('nightly-') ? 'nightly' : 'stable'}
 				<DropdownItem
-					href={downloadUrls['stable-windows-x86']}
-					onclick={(event) => handleDownload(event, 'stable-windows-x86')}
+					class={channel === 'nightly' ? 'group/nightly' : undefined}
+					href={downloadUrls[option]}
+					onmouseenter={() => channel === 'nightly' && onNightlyHover?.(true)}
+					onmouseleave={() => channel === 'nightly' && onNightlyHover?.(false)}
+					onclick={(event) => handleDownload(event, option)}
 				>
 					<div class="flex w-full flex-col items-start text-left leading-tight">
 						<div class="flex flex-row items-center gap-1">
 							<WindowsSolid class="mb-px h-4 w-4" />
-							<p class="text-base">Windows (32-bit)</p>
-							<ChannelPill channel="stable" />
+							<p class="text-base">Windows ({option.endsWith('x86') ? '32' : '64'}-bit)</p>
+							<ChannelPill {channel} />
 						</div>
 						<p class="text-xs font-light opacity-70">
-							Compatible with Jabo's plugins. Not recommended for general use.
+							{channel === 'stable'
+								? "Compatible with Jabo's plugins. Not recommended for general use."
+								: 'Bleeding-edge features with potential instability'}
 						</p>
 					</div>
 				</DropdownItem>
-			{/if}
-			{#if channels.includes('nightly')}
-				<DropdownItem
-					class="group/nightly"
-					href={downloadUrls['nightly-windows-x86']}
-					onmouseenter={() => onNightlyHover?.(true)}
-					onmouseleave={() => onNightlyHover?.(false)}
-					onclick={(event) => handleDownload(event, 'nightly-windows-x86')}
-				>
-					<div class="flex w-full flex-col items-start text-left leading-tight">
-						<div class="flex flex-row items-center gap-1">
-							<WindowsSolid class="mb-px h-4 w-4" />
-							<p class="text-base">Download (32-bit)</p>
-							<ChannelPill channel="nightly" />
-						</div>
-						<p class="text-xs font-light opacity-70">
-							Bleeding-edge features with potential instability
-						</p>
-					</div>
-				</DropdownItem>
-				<DropdownItem
-					class="group/nightly"
-					href={downloadUrls['nightly-windows-x64']}
-					onmouseenter={() => onNightlyHover?.(true)}
-					onmouseleave={() => onNightlyHover?.(false)}
-					onclick={(event) => handleDownload(event, 'nightly-windows-x64')}
-				>
-					<div class="flex w-full flex-col items-start text-left leading-tight">
-						<div class="flex flex-row items-center gap-1">
-							<WindowsSolid class="mb-px h-4 w-4" />
-							<p class="text-base">Download (64-bit)</p>
-							<ChannelPill channel="nightly" />
-						</div>
-						<p class="text-xs font-light opacity-70">
-							Bleeding-edge features with potential instability
-						</p>
-					</div>
-				</DropdownItem>
-			{/if}
+			{/each}
 			<DropdownItem>
 				<div class="flex w-full flex-col items-start text-left leading-tight">
 					<div class="flex flex-row items-center gap-1">

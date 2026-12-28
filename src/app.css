@@ -48,6 +48,8 @@
 
 	--color-hero-mupen64-start: light-dark(#fff9f7, #303039);
 	--color-hero-mupen64-end: light-dark(#efdcd8, #18181e);
+	--color-hero-mupen64-nightly-start: light-dark(#f4f8ff, #283e67);
+	--color-hero-mupen64-nightly-end: light-dark(#dce8f8, #172844);
 	--color-hero-ugui-start: #354c82;
 	--color-hero-ugui-end: #202d50;
 	--color-hero-neutral-start: var(--color-slate-50);

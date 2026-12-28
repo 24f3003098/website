@@ -23,7 +23,9 @@
 >
 	<div class="mx-auto max-w-6xl">
 		<div
-			class="flex flex-row flex-wrap items-center justify-center gap-12 {palette === 'mupen64'
+			class="flex flex-row flex-wrap items-center justify-center gap-12 {palette.startsWith(
+				'mupen64'
+			)
 				? 'text-slate-950 dark:text-white'
 				: dark
 					? 'text-white'
@@ -34,7 +36,8 @@
 					src={logo}
 					alt="{name} Logo"
 					fetchpriority="high"
-					class="object-fit absolute inset-0 h-full w-full transition-opacity duration-300 {nightly_logo && version_hovered
+					class="object-fit absolute inset-0 h-full w-full transition-opacity duration-300 {nightly_logo &&
+					version_hovered
 						? 'opacity-0'
 						: 'opacity-100'}"
 				/>
@@ -113,6 +116,11 @@
 	section[data-palette='mupen64'] {
 		--hero-start: var(--color-hero-mupen64-start);
 		--hero-end: var(--color-hero-mupen64-end);
+	}
+
+	section[data-palette='mupen64-nightly'] {
+		--hero-start: var(--color-hero-mupen64-nightly-start);
+		--hero-end: var(--color-hero-mupen64-nightly-end);
 	}
 
 	section[data-palette='ugui'] {
