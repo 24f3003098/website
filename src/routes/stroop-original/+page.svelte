@@ -18,8 +18,7 @@
 		logo={stroop}
 		repository="https://github.com/SM64-TAS-ABC/STROOP"
 		docs={resolve('/docs/[product]', { product: 'stroop-original' })}
-		bg_color_from="#ffffff"
-		bg_color_to="#dddddd"
+		palette="neutral"
 		dark={false}
 	></Hero>
 

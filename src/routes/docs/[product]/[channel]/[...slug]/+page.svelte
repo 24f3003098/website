@@ -121,8 +121,7 @@
 				</p>
 				<span
 					aria-hidden="true"
-					class="mt-3 block h-px w-16 rounded-full"
-					style:background-color={data.product === 'mupen64' ? '#dc2626' : '#64748b'}
+					class="mt-3 block h-px w-16 rounded-full {data.product === 'mupen64' ? 'bg-accent-600' : 'bg-doc-product-muted'}"
 				></span>
 				<h1 class="mt-4 text-3xl font-bold">{data.title}</h1>
 			</div>

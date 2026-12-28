@@ -7,7 +7,7 @@
 
 <Card class="flex flex-col items-center gap-4 p-4 text-center {class_name}">
 	<div class="flex flex-row items-center gap-2 text-xl">
-		<HeartSolid class="h-8 w-8 text-red-600" />
+		<HeartSolid class="h-8 w-8 text-primary-600 dark:text-primary-400" />
 		<p>Appreciate the project?</p>
 	</div>
 
