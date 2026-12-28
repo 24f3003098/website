@@ -10,11 +10,11 @@
 	--color-primary-200: #fecdd3;
 	--color-primary-300: #fda4af;
 	--color-primary-400: #fb7185;
-	--color-primary-500: #f43f5e;
-	--color-primary-600: #e11d48;
-	--color-primary-700: #be123c;
-	--color-primary-800: #9f1239;
-	--color-primary-900: #881337;
+	--color-primary-500: #c92f49;
+	--color-primary-600: #b4233d;
+	--color-primary-700: #981e35;
+	--color-primary-800: #78192d;
+	--color-primary-900: #591526;
 
 	--color-secondary-50: var(--color-primary-50);
 	--color-secondary-100: var(--color-primary-100);
@@ -46,12 +46,12 @@
 	--color-surface-content: light-dark(#0f172a, #e2e8f0);
 	--color-gutter-shadow: light-dark(rgb(2 6 23 / 16%), rgb(0 0 0 / 55%));
 
-	--color-hero-mupen64-start: #ff0000;
-	--color-hero-mupen64-end: #ee0000;
-	--color-hero-ugui-start: #0000ff;
-	--color-hero-ugui-end: #2711d1;
-	--color-hero-neutral-start: var(--color-white);
-	--color-hero-neutral-end: #dddddd;
+	--color-hero-mupen64-start: light-dark(#fff9f7, #303039);
+	--color-hero-mupen64-end: light-dark(#efdcd8, #18181e);
+	--color-hero-ugui-start: #354c82;
+	--color-hero-ugui-end: #202d50;
+	--color-hero-neutral-start: var(--color-slate-50);
+	--color-hero-neutral-end: var(--color-slate-200);
 	--color-doc-product-muted: #64748b;
 }
 

@@ -23,9 +23,11 @@
 >
 	<div class="mx-auto max-w-6xl">
 		<div
-			class="flex flex-row flex-wrap items-center justify-center gap-12 {dark
-				? 'text-white'
-				: 'text-slate-950'}"
+			class="flex flex-row flex-wrap items-center justify-center gap-12 {palette === 'mupen64'
+				? 'text-slate-950 dark:text-white'
+				: dark
+					? 'text-white'
+					: 'text-slate-950'}"
 		>
 			<div class="relative h-48 w-48 shrink-0">
 				<img
@@ -101,9 +103,10 @@
 
 <style>
 	section {
+		--hero-grid-line: color-mix(in srgb, var(--hero-start) 40%, transparent);
 		background:
-			repeating-linear-gradient(45deg, var(--hero-start) 0 1px, transparent 1px 10px),
-			repeating-linear-gradient(-45deg, var(--hero-start) 0 1px, transparent 1px 10px),
+			repeating-linear-gradient(45deg, var(--hero-grid-line) 0 1px, transparent 1px 10px),
+			repeating-linear-gradient(-45deg, var(--hero-grid-line) 0 1px, transparent 1px 10px),
 			radial-gradient(circle at center, var(--hero-start), var(--hero-end));
 	}
 
